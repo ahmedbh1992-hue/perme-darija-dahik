@@ -1,0 +1,6 @@
+{
+  "name": "البيرمي المغربي المضحك",
+  "description": "لعبة محاكاة سياقة مغربية ثلاثية الأبعاد بـ 1000 موقف عملي بالدارجة (Code de la route Maroc)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
