@@ -18,9 +18,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup local.properties & Keystore
+      - name: Create local.properties & Debug Keystore
+        env:
+          MY_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          echo "GEMINI_API_KEY=ضع_مفتاح_جيميني_هنا" > local.properties
+          echo "GEMINI_API_KEY=$MY_KEY" > local.properties
           keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Grant execute permission for gradlew
@@ -34,5 +36,6 @@ jobs:
         with:
           name: Permi-Darija-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
 
 
